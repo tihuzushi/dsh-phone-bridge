@@ -6,7 +6,7 @@ Use the **DeepSeek Harness** running on your computer from your phone. The phone
 
 Phone and computer connect over a Tailscale tailnet: a phone on 4G/5G and a computer at home work as long as both are signed in to the same Tailscale account, across cities and carriers. Each side runs a `tsnet` userspace node, so neither the computer nor the phone needs a separate Tailscale installation.
 
-## How it runs
+## Operating model
 
 | Item | Description |
 |---|---|
@@ -105,7 +105,7 @@ This path requires a Windows firewall inbound rule for port 8765. Traffic that a
 
 ### Troubleshooting
 
-| Symptom | What to do |
+| Symptom | Action |
 |---|---|
 | The settings page shows **Not running** | The plugin did not start: restart DSH. If it persists, check whether port 8765 is taken by another program; the **Port** card can change the port or enable **Switch port automatically when occupied** |
 | Built-in Tailscale stays on **Waiting for sign-in** | Click **Open sign-in link** and complete the browser sign-in once |
@@ -117,7 +117,7 @@ This path requires a Windows firewall inbound rule for port 8765. Traffic that a
 
 ---
 
-## What it does
+## Components and data flow
 
 | Part | Role |
 |---|---|
