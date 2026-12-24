@@ -757,6 +757,51 @@
     }
   }
 
+  function fontExtraValues() {
+    try { return JSON.parse(localStorage.getItem('hp_font_extra') || '{}') || {}; } catch (_) { return {}; }
+  }
+
+  function safeFontFamily(raw) {
+    return String(raw || '').replace(/[;{}<>\r\n]/g, ' ').trim().slice(0, 200);
+  }
+
+  // The extra font controls drive the same CSS variables DSH's own font
+  // settings use, so code/terminal sizes and the three font families take
+  // effect without needing DSH's native expander (which our custom row hides).
+  function applyFontExtra() {
+    const values = fontExtraValues();
+    const decls = [];
+    const codeSize = parseInt(values.codeSize, 10);
+    if (codeSize >= 8 && codeSize <= 28) decls.push(`--dsh-code-font-size:${codeSize}px !important`);
+    const terminalSize = parseInt(values.terminalSize, 10);
+    if (terminalSize >= 8 && terminalSize <= 28) decls.push(`--dsh-terminal-font-size:${terminalSize}px !important`);
+    const bodyFamily = safeFontFamily(values.bodyFamily);
+    if (bodyFamily) {
+      decls.push(
+        `--dsh-font-family-text:${bodyFamily} !important`,
+        `--dsh-font-family-text-default:${bodyFamily} !important`,
+        `--dsw-font-family:${bodyFamily} !important`,
+      );
+    }
+    const codeFamily = safeFontFamily(values.codeFamily);
+    if (codeFamily) {
+      decls.push(
+        `--dsh-font-family-code:${codeFamily} !important`,
+        `--dsh-font-family-code-default:${codeFamily} !important`,
+        `--ds-font-family-code:${codeFamily} !important`,
+      );
+    }
+    const terminalFamily = safeFontFamily(values.terminalFamily);
+    if (terminalFamily) decls.push(`--dsh-font-family-terminal:${terminalFamily} !important`);
+    let style = document.getElementById('hp-font-extra-style');
+    if (!style) {
+      style = document.createElement('style');
+      style.id = 'hp-font-extra-style';
+      (document.head || document.documentElement).appendChild(style);
+    }
+    style.textContent = decls.length ? `html.hp-mobile body{${decls.join(';')}}` : '';
+  }
+
   function isGeneralSettingsContent(content) {
     if (!content) return false;
     if (content.querySelector('.Iwzhua_group')) return true;
@@ -869,6 +914,7 @@
           try { values = JSON.parse(localStorage.getItem('hp_font_extra') || '{}'); } catch (_) {}
           values[input.getAttribute('data-font-field')] = input.value;
           try { localStorage.setItem('hp_font_extra', JSON.stringify(values)); } catch (_) {}
+          applyFontExtra();
         });
       });
       let values = {};
@@ -1683,6 +1729,7 @@
   const start = () => {
     if (!document.body) return;
     applyLocalFontSize(localFontSize());
+    applyFontExtra();
     applyTheme();
     watchFrame();
     ensureBrand();
