@@ -212,11 +212,13 @@ DSH 的 Web 服务监听 `127.0.0.1`，只有本机进程可以访问。插件�
 
 ## 许可证
 
-插件代码（JavaScript、CSS、构建脚本）以 MIT 发布，见 [LICENSE](LICENSE)。
+插件代码（JavaScript、CSS、构建脚本）以 **MITNC-1.0**（MIT + No Claude）发布，见 [LICENSE](LICENSE)。MITNC-1.0 在 MIT 条款的基础上排除 Anthropic, PBC 及其关联方，属于 source-available 许可证，未获 OSI 认可；以 [LICENSE](LICENSE) 中的全文为准，上游文本见 <https://github.com/the-shop/mitnc>。
+
+本次改许可之前的提交与已发布版本仍适用 MIT 许可证。
 
 `native/win32-x64/dsh-tsnet.exe` 由 `tailscale.com/tsnet` 编译而来，按 BSD-3-Clause 使用，版权归 Tailscale Inc.；许可证全文见 <https://github.com/tailscale/tailscale/blob/main/LICENSE>。
 
-DeepSeek Harness 本身同样以 MIT 发布。本插件运行在 DSH 之上，调用其插件 API，未复制 DSH 源码。
+DeepSeek Harness 本身以 MIT 发布，其许可证不受本插件影响。本插件运行在 DSH 之上，调用其插件 API，未复制 DSH 源码。
 
 安卓仓库的 APK 内含 Tailscale 二进制，第三方组件清单见
 [dsh-phone-bridge-app/THIRD-PARTY-NOTICES.md](https://github.com/tihuzushi/dsh-phone-bridge-app/blob/main/THIRD-PARTY-NOTICES.md)。

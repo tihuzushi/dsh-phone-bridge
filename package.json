@@ -35,7 +35,7 @@
     "bugs": {
         "url": "https://github.com/tihuzushi/dsh-phone-bridge/issues"
     },
-    "license": "MIT",
+    "license": "SEE LICENSE IN LICENSE",
     "publishConfig": {
         "access": "public"
     },

@@ -214,11 +214,13 @@ To remove configuration and the tailnet login as well, delete `~/.dsh/phone-brid
 
 ## License
 
-The plugin code (JavaScript, CSS, build scripts) is MIT; see [LICENSE](LICENSE).
+The plugin code (JavaScript, CSS, build scripts) is released under **MITNC-1.0** (MIT + No Claude); see [LICENSE](LICENSE). MITNC-1.0 adds an exclusion for Anthropic, PBC and its affiliates to the MIT terms and is a source-available license, not OSI-approved; the text in [LICENSE](LICENSE) governs, and the upstream text is at <https://github.com/the-shop/mitnc>.
+
+Commits and releases made before this license change remain under the MIT license.
 
 `native/win32-x64/dsh-tsnet.exe` is compiled from `tailscale.com/tsnet` and used under BSD-3-Clause; copyright belongs to Tailscale Inc. The license text is at <https://github.com/tailscale/tailscale/blob/main/LICENSE>.
 
-DeepSeek Harness is released under MIT as well. This plugin runs on top of DSH and calls its plugin API; it copies no DSH source code.
+DeepSeek Harness itself is released under MIT, and its license is unaffected by this plugin. This plugin runs on top of DSH and calls its plugin API; it copies no DSH source code.
 
 The APK in the Android repository bundles Tailscale binaries; the third-party inventory is in
 [dsh-phone-bridge-app/THIRD-PARTY-NOTICES.md](https://github.com/tihuzushi/dsh-phone-bridge-app/blob/main/THIRD-PARTY-NOTICES.md).
