@@ -682,8 +682,17 @@
   }
   window.__hpConnectionLost = setConnectionLost;
 
+  // DSH's settings sheet has moved its scroll body between builds: older builds
+  // had `.AnXs9G_content` wrapping `.AnXs9G_options`, newer ones put
+  // `.AnXs9G_options` directly under `.AnXs9G_panel`. Our injected rows belong
+  // in whichever element is the current content root.
+  function settingsContent(panel) {
+    if (!panel) return null;
+    return panel.querySelector('.AnXs9G_content') || panel.querySelector('.AnXs9G_options');
+  }
+
   function injectAppearanceControl(panel) {
-    const content = panel.querySelector('.AnXs9G_content');
+    const content = settingsContent(panel);
     if (!content) return;
     const group = content.querySelector('.Iwzhua_group');
     if (!group) {
@@ -716,7 +725,10 @@
   }
 
   function localFontSize() {
-    let value = 14;
+    // Start at 0 so the localStorage fallback is used when there is no native
+    // bridge (browser / desktop testing); the old default of 14 masked the
+    // stored value and made repeated stepper clicks jump back to 14.
+    let value = 0;
     try {
       if (window.HarnessNative && typeof window.HarnessNative.getFontSize === 'function') {
         value = parseInt(window.HarnessNative.getFontSize(), 10);
@@ -756,12 +768,12 @@
   }
 
   function injectLocalFontSetting(panel) {
-    const content = panel.querySelector('.AnXs9G_content');
+    const content = settingsContent(panel);
     if (!content) return;
     const general = isGeneralSettingsContent(content);
     content.dataset.hpGeneral = general ? '1' : '0';
     if (!general) {
-      content.querySelectorAll('.hp-local-font-row, .hp-download-row').forEach((node) => node.remove());
+      content.querySelectorAll('.hp-local-font-row, .hp-font-extra, .hp-download-row').forEach((node) => node.remove());
       return;
     }
     let nativeRow = null;
@@ -901,7 +913,7 @@
   }
 
   function injectDownloadFolderSetting(panel) {
-    const content = panel.querySelector('.AnXs9G_content');
+    const content = settingsContent(panel);
     if (!content) return;
     const general = isGeneralSettingsContent(content);
     content.dataset.hpGeneral = general ? '1' : '0';
@@ -1255,7 +1267,7 @@
   }
 
   function hideNativeUnsupportedSettings(panel) {
-    const content = panel.querySelector('.AnXs9G_content');
+    const content = settingsContent(panel);
     if (!content) return;
     const labels = [
       '快捷键', '编辑快捷键', 'Keyboard shortcuts', 'Keyboard shortcut', 'Edit shortcuts',
@@ -1551,7 +1563,7 @@
     const target = event.target;
     if (!target || typeof target.closest !== 'function') return;
     if (!target.closest('.AnXs9G_navCell')) return;
-    document.querySelectorAll('.AnXs9G_content').forEach((content) => {
+    document.querySelectorAll('.AnXs9G_content, .AnXs9G_options').forEach((content) => {
       content.dataset.hpGeneral = '0';
     });
   }, true);
