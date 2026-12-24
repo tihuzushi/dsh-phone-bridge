@@ -29,7 +29,7 @@ Topology: the two ends try a peer-to-peer connection first. When a direct path i
 📦 Phone APK
 
 - **Short link (always the newest build)**: <https://www.hanhaichem.cn/dsh.apk>
-- Direct link for the current version (2.4.6): <https://www.hanhaichem.cn/wp-content/uploads/2026/11/DSH-Phone-Bridge-2.4.6.apk>
+- Direct link for the current version (2.4.7): <https://www.hanhaichem.cn/wp-content/uploads/2026/12/DSH-Phone-Bridge-2.4.7.apk>
 - GitHub Releases: <https://github.com/tihuzushi/dsh-phone-bridge-app/releases/latest>
 
 🎬 Author's Bilibili page

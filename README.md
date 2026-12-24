@@ -29,7 +29,7 @@
 📦 手机 APK
 
 - **短链（始终指向最新版本）**：<https://www.hanhaichem.cn/dsh.apk>
-- 当前版本（2.4.6）直链：<https://www.hanhaichem.cn/wp-content/uploads/2026/11/DSH-Phone-Bridge-2.4.6.apk>
+- 当前版本（2.4.7）直链：<https://www.hanhaichem.cn/wp-content/uploads/2026/12/DSH-Phone-Bridge-2.4.7.apk>
 - GitHub Releases：<https://github.com/tihuzushi/dsh-phone-bridge-app/releases/latest>
 
 🎬 作者 B 站主页
