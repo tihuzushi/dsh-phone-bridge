@@ -148,6 +148,16 @@ html.hp-mobile .an3WzG_header {
   z-index: 3 !important;
   box-sizing: border-box !important;
 }
+/* DSH draws its own sidebar toggle in a shell-level seat outside the header and
+   pads the title row to make room for it. The phone shell already has
+   #hp-menu-button, so the native button is a duplicate: hide it and drop the
+   reserved padding. Keeping both made the 28px native button (top 11px) and our
+   40px button (top 12px) overlap and sit on different vertical centres, and the
+   extra 28px of row padding pushed the right-side buttons off screen. */
+html.hp-mobile [data-shell-leading="true"],
+html.hp-mobile .mP3x-q_leadingSeat {
+  display: none !important;
+}
 html.hp-mobile .an3WzG_header.hp-no-tabs {
   min-height: 64px !important;
   height: 64px !important;
@@ -156,6 +166,8 @@ html.hp-mobile .an3WzG_titleRow {
   width: 100% !important;
   height: 48px !important;
   min-height: 48px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
   gap: 8px !important;
   align-items: center !important;
   position: relative !important;
